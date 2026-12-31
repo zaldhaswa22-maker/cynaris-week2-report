@@ -1,3 +1,4 @@
+
 import numpy as np
 import pandas as pd
 
@@ -33,4 +34,3 @@ for f in np.array_split(rng.permutation(tr), 5):
 mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-8
 w = fit((X[tr] - mu) / sd, y[tr])
 acc = ((sig(np.c_[np.ones(len(te)), (X[te] - mu) / sd] @ w) >= 0.5) == y[te]).mean()
-print(f"CV: {np.mean(cv):.3f} | Test: {acc:.3f}")

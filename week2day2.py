@@ -1,3 +1,4 @@
+
 import numpy as np
 import pandas as pd
 
@@ -57,4 +58,3 @@ if __name__ == "__main__":
 
     for tag, (X, y) in [("Raw", (X_tr, y_tr)), ("SMOTE", smote(X_tr, y_tr))]:
         r, p = metrics(y_te, pred_lr(X_te, fit_lr(X, y)))
-        print(f"{tag:5s} -> recall={r:.2f} precision={p:.2f}")
